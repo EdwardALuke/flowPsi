@@ -127,7 +127,7 @@ namespace flowPsi {
   $rule default(coarsenSensitivity) { $coarsenSensitivity = 0.5 ;  }
 
   /// Selects error metrics to use for refinement
-  $rule optional(adaptSensor)  { $adaptSensor.namelist = "" ;  }
+  $rule optional(adaptSensor)  { $adaptSensor.clear() ;  }
   
 
   $type maxAdaptCellCount param<double> ;

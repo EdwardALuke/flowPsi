@@ -78,9 +78,11 @@ namespace flowPsi {
     }
   } ;
     
+#if LOCI_VERSION_LT(4,2)
   class list_input {
   public:
     std::string namelist ;
+    void clear() { namelist = "" ; }
   } ;
 
   inline std::ostream & operator <<(std::ostream &s, const list_input &n)
@@ -134,8 +136,10 @@ namespace Loci {
 }
 
 namespace flowPsi {
+#else
+  typedef Loci::nameList list_input ;
+#endif
 
-  
   template <unsigned int n> class vec : public Loci::Array<real,n> {
   } ;
 

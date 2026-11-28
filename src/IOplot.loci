@@ -48,11 +48,11 @@ namespace flowPsi {
   {  $plot_freq=1000 ; }
 
   $rule default(plot_output),comments("List extra optional variables to output in this input.") {
-    $plot_output.namelist = "" ;
+    $plot_output.clear() ;
   }
 
   $rule default(plot_output_exclusive), comments("List output variables here to disable default varaible outputs.") {
-    $plot_output_exclusive.namelist = "" ;
+    $plot_output_exclusive.clear() ;
   }    
 
 #ifdef SEPARATE_PLOT
@@ -320,6 +320,8 @@ namespace flowPsi {
     option(disable_threading) {
     param<double> Pambient_copy ;
     *Pambient_copy = realToDouble($Pambient) ;
+    COPY_STORE_PARTITION(Pambient_copy,$*Pambient) ;
+
     solver_dump_var(seq,Pambient_copy.Rep(),$plot_postfix,$modelName,"par","Pambient") ;
   }
 
