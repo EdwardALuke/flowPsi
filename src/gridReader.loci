@@ -107,6 +107,7 @@ namespace flowPsi {
       p=p->next ;
     }
     
+#if LOCI_VERSION_LT(4,2)
     if((*plot_output).namelist != "") {
       Loci::expression::exprP ep = Loci::expression::create((*plot_output).namelist) ;
       if(ep->op == Loci::OP_NAME) {
@@ -144,7 +145,20 @@ namespace flowPsi {
         Loci::Abort() ;
       }
     }
-
+#else
+      for(const auto &item : *plot_output) {
+        string varname = item ;
+        if(varname == "P" || varname == "p")
+          varname = "pg" ;
+        if(varplotlist.find(varname) == varplotlist.end()) {
+          if(Loci::MPI_rank == 0)
+            cerr << "WARNING: plot_output variable '" << item << "' is invalid, ignoring." << endl ;
+        }
+        varplotlist[varname] = 1 ;
+      }      
+#endif
+      
+#if LOCI_VERSION_LT(4,2)
     if((*plot_output_exclusive).namelist != "") {
       map<string,int>::iterator mi ;
       for(mi=varplotlist.begin();mi!=varplotlist.end();++mi) {
@@ -187,7 +201,24 @@ namespace flowPsi {
         Loci::Abort() ;
       }
     }
-    
+#else
+    if(!(*plot_output_exclusive).empty()) {
+      map<string,int>::iterator mi ;
+      for(mi=varplotlist.begin();mi!=varplotlist.end();++mi) {
+        mi->second = 0 ;
+      }
+    }
+    for(const auto &item : *plot_output) {
+      string varname = item ;
+      if(varname == "P" || varname == "p")
+        varname = "pg" ;
+      if(varplotlist.find(varname) == varplotlist.end()) {
+        if(Loci::MPI_rank == 0)
+          cerr << "WARNING: plot_output_exclusive variable '" << item << "' is invalid, ignoring." << endl ;
+      }
+      varplotlist[varname] = 1 ;
+    }
+#endif
     param<string> varPlotInfo ;
     map<string,int>::const_iterator mi ;
     for(mi=varplotlist.begin();mi!=varplotlist.end();) {
