@@ -7,6 +7,7 @@
 
 namespace LGSI {
   using flowPsi::real_fj ;
+  using std::vector ;
   
   struct lineLayout {
     int eqnstart,eqnend,Lstart,Ustart,OuterStart,OuterEnd ;
